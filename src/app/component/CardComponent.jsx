@@ -4,7 +4,7 @@ import { Mail, GraduationCap, User2, ArrowRight } from "lucide-react";
 import { Card } from "@heroui/react";
 import Link from "next/link";
 
-export default function CardComponent({ users }) {
+export default function CardComponent({ user }) {
   return (
     <div className="p-6">
       <Card className="max-w-[350px] border-none bg-white shadow-xl rounded-[2.5rem] overflow-hidden">
@@ -21,11 +21,11 @@ export default function CardComponent({ users }) {
 
           <div className="px-6 pt-14 pb-4">
             <h2 className="text-2xl font-bold text-slate-800 tracking-tight">
-              {users.name}
+              {user.name}
             </h2>
             <p className="text-blue-600 font-medium flex items-center gap-1 text-sm mt-1">
               <GraduationCap size={16} />
-              Class: {users.class}
+              Class: {user.class}
             </p>
 
             <div className="mt-6 space-y-3">
@@ -34,7 +34,7 @@ export default function CardComponent({ users }) {
                   <Mail size={16} />
                 </div>
                 <span className="text-sm truncate font-medium">
-                  {users.email}
+                  {user.email}
                 </span>
               </div>
             </div>
@@ -43,9 +43,9 @@ export default function CardComponent({ users }) {
 
         <div className="px-6 pb-8 pt-2">
           <Link
-            href={`/userss/${users?.id}`}
-            className="w-full bg-slate-900 text-white font-bold py-6 rounded-2xl hover:bg-blue-600 transition-all flex items-center justify-center gap-2 group"
-          >
+        href={`/User/${user.id}`} 
+        className="mt-6 w-full bg-slate-900 text-white p-3 rounded-xl flex items-center justify-center gap-2 hover:bg-blue-600 transition-all"
+      >
             <span>View More</span>
 
             <ArrowRight
